@@ -1,14 +1,14 @@
 {
   "generatedBy": "npm run performance:sync -- <provider-export.json> <provider-commit-sha>",
-  "providerCommit": "4b3ac510355212ff4d127badafa994a182aa862f",
+  "providerCommit": "8ebdb67a902a7a032d4ed1f56f040109d31367c3",
   "schemaSource": "https://github.com/protocol/neuro-atlas/blob/b6f99efaa80251c4fbbe608a329776617ae383ac/src/lib/field-velocity/schema.ts",
   "source": {
     "url": "https://www.plrd.org/impact-preview-eb61fba1b98e/?area=neurotech#field-velocity",
     "repository": "https://github.com/protocol/plrd.org",
     "methodologyUrl": "https://www.plrd.org/impact-preview-eb61fba1b98e/#methodology"
   },
-  "exportGeneratedAt": "2026-09-09T19:06:18.064Z",
-  "sha256": "2b16a8ebf5ada867a79129243fc3f3afada7ad6e75a639ca0d005849607815ee",
-  "bytes": 57392,
+  "exportGeneratedAt": "2026-11-30T17:35:06.477Z",
+  "sha256": "5552bc23d502b988759c970950eddbb561c7344fe3bee4b0a27d2337a4a693fe",
+  "bytes": 57349,
   "mode": "committed-snapshot"
 }

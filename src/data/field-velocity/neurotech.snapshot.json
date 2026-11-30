@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-09-09T19:06:18.064Z",
+  "generatedAt": "2026-11-30T17:35:06.477Z",
   "area": {
     "key": "neurotech",
     "label": "Neurotech"
@@ -25,7 +25,7 @@
     },
     {
       "id": "idea_vintage",
-      "label": "Idea vintage",
+      "label": "Citation latency",
       "subtitle": "Whether the age of the ideas new work builds on is turning.",
       "description": "The median age of the references cited by new work in a field, computed from the text a field already produces. We do not read the level, because a field accumulates its own canon and reference age drifts upward as a literature ages, so the level says more about a field’s age than its pace. Instead we fit a two-segment trend and read the slope of the most recent segment only: a falling recent median (newer work leaning on fresher ideas) reads as accelerating, a rising one as decelerating, and we say so only when the slope clears its own noise band. Two honest caveats. A rising reference age is not always stagnation: it is also what a field does as it grows by absorbing entrants from adjacent disciplines, who bring older foundational citations with them. And the reliable window structurally excludes the two most recent years, which OpenAlex has not finished indexing, so the freshest reading a field can have is always about two years old. Because that lag is built in rather than a sign the reading was never refreshed, this instrument is exempt from the staleness flag the other instruments carry; it still only shows a direction when the recent-segment trend is statistically clear. We read this two ways. Paper vintage uses academic references (the live reading). Patent vintage is the invention-side twin: the median age of the patents a new patent cites as prior art, which is examiner-curated and venue-neutral, so it does not drift as a field adopts preprints, though it carries the same lag. It does not apply to open-source, public-goods native fields, which deliberately do not patent, so a low patent reading there would measure enclosure rather than slowness."
     },
@@ -97,41 +97,18 @@
     },
     {
       "instrument": "latency_compression",
-      "state": "reading",
-      "metric": "Years from a BCI modality's first pivotal preclinical animal demonstration to its first-in-human implant. Most entries are nonhuman-primate; the animal model is recorded per entry (Synchron's pivotal preclinical work was in sheep).",
-      "value": "Median ~3.3 years, preclinical demonstration to first-in-human (4 modalities)",
-      "trend": "Early cohort (≤2010) ~4.1y; recent (>2010) ~3.3y. A falling lag means the field reaches humans faster.",
-      "direction": "accelerating",
-      "window": "1992 → 2024",
-      "measuredAt": "2024-01-29",
-      "checkedAt": "2026-08-04",
-      "series": [
-        {
-          "x": 1992,
-          "y": 6
-        },
-        {
-          "x": 2002,
-          "y": 2.25
-        },
-        {
-          "x": 2016,
-          "y": 3.67
-        },
-        {
-          "x": 2021,
-          "y": 2.83
-        }
-      ],
-      "seriesScale": "linear",
-      "provenance": {
-        "query": "per-modality: first pivotal preclinical animal demonstration → first-in-human implant",
-        "generated": "2026-08-04"
-      },
+      "state": "unwired",
+      "candidateMetric": "Years from a BCI modality's first pivotal preclinical animal demonstration to its first-in-human implant",
+      "blocker": "The prior four-point series mixed publication dates with implant events. Corrected evidence is retained, but comparable animal-event dates and modality boundaries are not established; the latency trend is withheld.",
+      "checkedAt": "2026-10-28",
       "sources": [
         {
-          "label": "Curated corpus: BCI modality preclinical → first-in-human",
+          "label": "BCI latency evidence review",
           "url": "https://github.com/protocol/plrd.org/blob/main/src/data/velocity/corpora/neuro-latency-modalities.json"
+        },
+        {
+          "label": "Kennedy et al. — implant chronology (Table I)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2574508/"
         }
       ]
     },
@@ -139,18 +116,18 @@
       "instrument": "idea_vintage",
       "state": "reading",
       "metric": "median age of references in new work (years)",
-      "value": "9.0 years (2023)",
-      "trend": "6.3y avg (2000–2002) → 8.7y avg (2021–2023); lower = fresher ideas",
+      "value": "8.0 years (2023)",
+      "trend": "6.0y avg (2000–2002) → 8.3y avg (2021–2023); lower = fresher ideas",
       "direction": "decelerating",
       "window": "2000–2023",
       "measuredAt": "2023-12-31",
-      "checkedAt": "2026-08-04T17:40:40+00:00",
+      "checkedAt": "2026-11-24T05:01:08+00:00",
       "series": [
         {
           "x": 2000,
           "y": 6,
-          "lo": 5,
-          "hi": 6,
+          "lo": 6,
+          "hi": 8,
           "reliable": true
         },
         {
@@ -162,16 +139,16 @@
         },
         {
           "x": 2002,
-          "y": 7,
-          "lo": 6,
-          "hi": 8,
+          "y": 6,
+          "lo": 5,
+          "hi": 7,
           "reliable": true
         },
         {
           "x": 2003,
-          "y": 5,
-          "lo": 4,
-          "hi": 7,
+          "y": 6,
+          "lo": 5,
+          "hi": 8,
           "reliable": true
         },
         {
@@ -183,9 +160,9 @@
         },
         {
           "x": 2005,
-          "y": 5,
+          "y": 6,
           "lo": 5,
-          "hi": 6,
+          "hi": 7,
           "reliable": true
         },
         {
@@ -197,14 +174,14 @@
         },
         {
           "x": 2007,
-          "y": 7,
+          "y": 6,
           "lo": 5,
           "hi": 7,
           "reliable": true
         },
         {
           "x": 2008,
-          "y": 6,
+          "y": 5,
           "lo": 5,
           "hi": 6,
           "reliable": true
@@ -213,63 +190,63 @@
           "x": 2009,
           "y": 6,
           "lo": 5,
-          "hi": 7,
+          "hi": 6,
           "reliable": true
         },
         {
           "x": 2010,
-          "y": 6,
-          "lo": 5,
-          "hi": 7,
+          "y": 5,
+          "lo": 4,
+          "hi": 6,
           "reliable": true
         },
         {
           "x": 2011,
-          "y": 6,
+          "y": 5,
           "lo": 5,
-          "hi": 7,
+          "hi": 6,
           "reliable": true
         },
         {
           "x": 2012,
           "y": 6,
-          "lo": 5,
-          "hi": 6,
+          "lo": 6,
+          "hi": 7,
           "reliable": true
         },
         {
           "x": 2013,
           "y": 6,
-          "lo": 5,
-          "hi": 6,
+          "lo": 6,
+          "hi": 7,
           "reliable": true
         },
         {
           "x": 2014,
           "y": 6,
           "lo": 5,
-          "hi": 7,
+          "hi": 6,
           "reliable": true
         },
         {
           "x": 2015,
-          "y": 7,
+          "y": 6,
           "lo": 6,
-          "hi": 8,
+          "hi": 7,
           "reliable": true
         },
         {
           "x": 2016,
-          "y": 6,
-          "lo": 5,
-          "hi": 7,
+          "y": 7,
+          "lo": 6,
+          "hi": 8,
           "reliable": true
         },
         {
           "x": 2017,
           "y": 7,
           "lo": 6,
-          "hi": 8,
+          "hi": 7,
           "reliable": true
         },
         {
@@ -282,7 +259,7 @@
         {
           "x": 2019,
           "y": 7,
-          "lo": 7,
+          "lo": 6,
           "hi": 8,
           "reliable": true
         },
@@ -290,56 +267,56 @@
           "x": 2020,
           "y": 8,
           "lo": 7,
-          "hi": 9,
+          "hi": 8,
           "reliable": true
         },
         {
           "x": 2021,
-          "y": 8,
-          "lo": 7,
-          "hi": 9,
-          "reliable": true
-        },
-        {
-          "x": 2022,
           "y": 9,
           "lo": 8,
           "hi": 10,
           "reliable": true
         },
         {
+          "x": 2022,
+          "y": 8,
+          "lo": 7,
+          "hi": 9,
+          "reliable": true
+        },
+        {
           "x": 2023,
-          "y": 9,
-          "lo": 8,
+          "y": 8,
+          "lo": 7,
           "hi": 10,
           "reliable": true
         },
         {
           "x": 2024,
-          "y": 8,
-          "lo": 7,
-          "hi": 10,
+          "y": 9.5,
+          "lo": 8,
+          "hi": 11,
           "reliable": false
         },
         {
           "x": 2025,
           "y": 7,
           "lo": 6,
-          "hi": 9,
+          "hi": 8,
           "reliable": false
         },
         {
           "x": 2026,
-          "y": 8,
-          "lo": 6,
-          "hi": 9,
+          "y": 10,
+          "lo": 8,
+          "hi": 12,
           "reliable": false
         }
       ],
       "seriesScale": "linear",
       "provenance": {
         "query": "brain-computer interface|connectome|neural implant|whole brain emulation",
-        "generated": "2026-08-04T17:40:40+00:00"
+        "generated": "2026-11-24T05:01:08+00:00"
       },
       "sources": [
         {
@@ -936,6 +913,13 @@
           "label": "WBE benchmark & PL Neuro roadmap",
           "href": "/insights/?area=neurotech"
         }
+      ],
+      "liveEvidence": [
+        {
+          "label": "MICrONS: a cubic millimeter of mouse visual cortex",
+          "href": "https://www.microns-explorer.org/",
+          "note": "Checked October 2026. The public MICrONS reconstruction is a cubic millimeter of mouse visual cortex, with function and connectivity. It is not a whole-mouse connectome, and it has not reproduced a behavior the mouse learned before harvest. The threshold is unmet."
+        }
       ]
     }
   ],
@@ -943,8 +927,8 @@
     "The BCI app store": {
       "match": "proxy",
       "platform": "polymarket",
-      "prob": 0.405,
-      "volume": 10204.500688000002,
+      "prob": 0.17,
+      "volume": 12544.942479,
       "resolutionDate": "2027-01-01",
       "question": "Will Neuralink's valuation hit $75B by Dec 31?",
       "url": "https://polymarket.com/event/will-neuralinks-valuation-hit-by-december-31",
@@ -986,8 +970,8 @@
     {
       "id": "legibility",
       "title": "Legibility",
-      "subtitle": "field-building communications",
-      "oneLiner": "Maps, roadmaps, benchmarks, and tutorials that make a field navigable.",
+      "subtitle": "field building communications",
+      "oneLiner": "Maps, roadmaps, benchmarks, and tutorials that make a field navigable",
       "examples": [
         {
           "label": "Insights",
@@ -1000,8 +984,8 @@
     {
       "id": "connection",
       "title": "Connection",
-      "subtitle": "convenings & sustained cohorts",
-      "oneLiner": "Rooms that keep the right people in contact over time.",
+      "subtitle": "convenings & talent attraction",
+      "oneLiner": "Forums that bring the right people together and keep them in contact over time",
       "examples": [
         {
           "label": "PL Neuro events",
@@ -1020,7 +1004,7 @@
       "id": "funding",
       "title": "Funding",
       "subtitle": "grants, prizes & fellowships",
-      "oneLiner": "Early money and prizes where small amounts unlock outsized effort.",
+      "oneLiner": "Early money and prizes where small amounts unlock outsized efforts",
       "examples": [
         {
           "label": "FIL-PropGF",
@@ -1034,7 +1018,7 @@
       "id": "policy",
       "title": "Policy",
       "subtitle": "standards & experimentation rights",
-      "oneLiner": "Adoption paths for working tech, and room to experiment.",
+      "oneLiner": "Shape adoption paths for working tech, and room to experiment",
       "examples": [
         {
           "label": "SAFT",
@@ -1047,8 +1031,8 @@
     {
       "id": "infrastructure",
       "title": "Infrastructure",
-      "subtitle": "primitives, rails & cheap tools",
-      "oneLiner": "Open protocols and cheap tools that collapse the cost of trying things.",
+      "subtitle": "primitives, rails & tooling",
+      "oneLiner": "Open protocols and tool that collapse the cost of trying new things",
       "examples": [
         {
           "label": "atproto",
@@ -1067,7 +1051,7 @@
       "id": "translation",
       "title": "Translation",
       "subtitle": "venture conversion & visibility",
-      "oneLiner": "Routing validated work to pilots, production, and capital.",
+      "oneLiner": "Routing validated work to pilots, production, and capital",
       "examples": [
         {
           "label": "Simocracy",
@@ -1080,8 +1064,8 @@
     {
       "id": "culture",
       "title": "Culture",
-      "subtitle": "celebrating the improving mentality",
-      "oneLiner": "Open-ended creative bets that recruit people into building.",
+      "subtitle": "Celebrating the improving and acceleration mentality",
+      "oneLiner": "Open-ended creative interventions that celebrate techno optimism",
       "examples": [
         {
           "label": "Film",
