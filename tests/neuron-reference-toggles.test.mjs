@@ -5,7 +5,7 @@ import { METRIC_CHART_EVIDENCE } from '../src/data/metric-chart-visibility.ts';
 import { DraftChartPanel } from '../src/components/draft-chart-panel.tsx';
 import { mount, click, settle } from './modal-helpers.mjs';
 import { performanceUrl } from '../src/lib/field-velocity/navigation.ts';
-import { chartShareUrl } from '../src/lib/chart-export.ts';
+import { chartCopiedUrl, chartShareUrl } from '../src/lib/chart-export.ts';
 import { ALL_NEURON_REFERENCES, neuronReferencesFromUrl, neuronReferenceToken } from '../src/lib/neuron-reference-url.ts';
 globalThis.React = React;
 const plot = Object.values(METRIC_CHART_EVIDENCE).flatMap(e => e.plots).find(p => p.id === 'largest-connectome-neurons');
@@ -86,7 +86,7 @@ test('binary reference views survive fresh canonical and legacy entry, copy link
       try {
         Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { clipboard: { writeText: async text => { copied = text; } } } });
         await click(document.querySelector('dialog [data-copy-draft-link]'));
-        assert.equal(copied, selected);
+        assert.equal(copied, chartCopiedUrl(selected, anchor), 'Deliberate sharing uses the canonical selected page and PR144 share attribution');
       } finally { if (saved) Object.defineProperty(globalThis, 'navigator', saved); else delete globalThis.navigator; }
       await click(document.querySelector('dialog .pc-modal-close'));
       assert.equal(document.querySelector('dialog'), null);
@@ -157,7 +157,7 @@ test('reference URLs normalize every valid legacy subset to all-on and reject ma
   assert.equal(neuronReferenceToken('none'), undefined);
   assert.equal(neuronReferenceToken(ALL_NEURON_REFERENCES), ALL_NEURON_REFERENCES);
   const privateUrl = `https://private:secret@atlas.example/neuro-atlas/field-velocity?neuronRefs=human,mouse&secret=private#${slug}`;
-  assert.equal(chartShareUrl(privateUrl, anchor), `https://atlas.example/neuro-atlas/field-velocity?neuronRefs=mouse%2Cmacaque%2Chuman#${slug}`);
+  assert.equal(chartShareUrl(privateUrl, anchor), `https://atlas.example/neuro-atlas/field-velocity/${slug}?neuronRefs=mouse%2Cmacaque%2Chuman`);
 });
 
 test('rescaling clears pinned inspection without stealing switch focus and Escape dismisses the modal once', async () => {

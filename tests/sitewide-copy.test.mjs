@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {PR144_CURRENT_MAIN_INTEGRATION,PR144_COPY_RUNTIME_DELTA,currentPublicationCopyHash,restorePr144Integration} from './helpers/pr144-main-integration.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {currentNeuronFileHash} from './helpers/neuron-reference-current.mjs';
@@ -12,7 +13,18 @@ const fixture=validateReviewedFilesFixture(JSON.parse(readFileSync(new URL('./fi
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const root=new URL('../',import.meta.url);
 test('site-wide reader copy matches every independently reviewed exact source and generated file',()=>{
- for(const [file,digest] of Object.entries(lock.files))assert.equal(sha(readFileSync(new URL(file,root))),currentCorTecDateFileHash(file,currentNeuronFileHash(file,digest)),file);
+ for(const [file,digest] of Object.entries(lock.files)) {
+  const current=readFileSync(new URL(file,root),'utf8');
+  const expected=currentPublicationCopyHash(file,currentCorTecDateFileHash(file,currentNeuronFileHash(file,digest)));
+  const integration=PR144_CURRENT_MAIN_INTEGRATION.files.find(entry=>entry.path===file);
+  if(integration)assert.equal(integration.beforeSha256,expected,file+': independent current-main endpoint');
+  const runtime=PR144_COPY_RUNTIME_DELTA.files.find(entry=>entry.path===file);
+  if(runtime)assert.equal(runtime.beforeSha256,integration?.afterSha256??expected,file+': exact frozen-runtime parent endpoint');
+  // The one exact inherited source credit has its own row/count/byte assertion;
+  // all other files are checked raw, before historical normalization.
+  const raw=file==='src/data/methodology-sources.json'?restorePr144Integration(current,file):current;
+  assert.equal(sha(raw),runtime?.afterSha256??integration?.afterSha256??expected,file+': raw accepted-parent composition');
+ }
 });
 test('M→B restores every immutable original copy after hash before prose-only comparisons',()=>{
  for(const file of fixture.files)assert.equal(sha(restoreCopyMainFile(readFileSync(new URL(file.path,root),'utf8'),file.path)),file.afterSha256,file.path);
@@ -47,7 +59,26 @@ test('all canonical CSV and generated/curated JSON changes are prose-only: value
 test('unlisted numeric or source-field mutations cannot pass the reviewed byte reconstruction',()=>{
  const file=fixture.files.find(e=>e.path==='src/data/funding-index.json');
  const current=readFileSync(new URL(file.path,root),'utf8');
- const mutated=JSON.parse(current);mutated.summary.observedCapitalUsdM+=1;
- let restored;try{restored=restoreMerged151Copy(JSON.stringify(mutated),file.path);}catch{return;}
- assert.notEqual(sha(restored),file.beforeSha256);
+ for(const mutate of [data=>{data.summary.observedCapitalUsdM+=1;},data=>{data.rounds[0].sourceUrl='https://invalid.example/unreviewed-source';}]) {
+  const mutated=JSON.parse(current);mutate(mutated);
+  let rejected=false;
+  try {rejected=sha(restoreMerged151Copy(JSON.stringify(mutated),file.path))!==file.beforeSha256;}catch {rejected=true;}
+  assert.ok(rejected,'Unreviewed amount/source mutation must remain detectable');
+ }
+});
+
+test('parent-composition normalization cannot hide unrelated renderer or source mutations',()=>{
+ for(const [path,from,to] of [
+  ['src/components/draft-chart-plot.tsx','usePointTooltip(shown)','usePointTooltip(plot.points)'],
+  ['src/app/funding/page.tsx','export default','export const unreviewed = 1;\nexport default'],
+ ]) {
+  const current=readFileSync(new URL(path,root),'utf8');
+  // Every probe must actually change a present token, not pass vacuously.
+  assert.ok(current.includes(from),path+': mutation target exists');
+  const mutated=current.replace(from,to);
+  const original=fixture.files.find(file=>file.path===path);
+  let rejected=false;
+  try {rejected=sha(restoreCopyMainFile(mutated,path))!==original.afterSha256;}catch {rejected=true;}
+  assert.ok(rejected,path+': unlisted mutation survives or fails exact reversal');
+ }
 });

@@ -183,7 +183,9 @@ export function useNeuronReferences(anchor?: string) {
     () => false);
   const setEnabled = (update: (current: boolean) => boolean) => {
     if (!anchor || performanceTarget(anchor) !== neuronReferenceTarget) return;
-    const url = new URL(performanceUrl(window.location.href, anchor));
+    const current = new URL(window.location.href);
+    const dedicated = /\/field-velocity\/[^/]+\/?$/.test(current.pathname);
+    const url = dedicated ? current : new URL(performanceUrl(current.href, anchor));
     const token = neuronReferenceToken(update(neuronReferencesFromUrl(url, anchor) === ALL_NEURON_REFERENCES) ? ALL_NEURON_REFERENCES : "none");
     if (token) url.searchParams.set(neuronReferenceQuery, token);
     else url.searchParams.delete(neuronReferenceQuery);

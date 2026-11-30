@@ -12,11 +12,11 @@ test('financing participant quotations retain their real citations without promo
   assert.ok(excluded.get(url)?.every(row => row.reason === 'organization hyperlink inside a participant-source quotation'), url);
  }
 });
-test('China backfill introduces no source-directory omissions or unmatched entries beyond the exact existing baseline gap',()=>{
+test('China backfill and the retained PR source credit leave no source-directory gaps or unmatched entries',()=>{
  const { included }=scanSources();
  const directory=new Set(Object.values(JSON.parse(readFileSync(new URL('../src/data/methodology-sources.json',import.meta.url)))).flat().map(([url])=>url));
  const missing=[...included.keys()].filter(url=>!directory.has(url)).sort();
  const extra=[...directory].filter(url=>!included.has(url)).sort();
- assert.deepEqual(missing,['https://pmc.ncbi.nlm.nih.gov/articles/PMC1564115/'],'No new missing sources; the pre-existing unrelated PMC gap remains explicit');
+ assert.deepEqual(missing,[],'Every included source is classified, including the retained PMC1564115 credit');
  assert.deepEqual(extra,[],'No noncanonical or unmatched source-directory entries');
 });
