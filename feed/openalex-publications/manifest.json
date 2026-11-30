@@ -14,7 +14,7 @@
     "scripts/weekly-publications-feed.ts": "1cec26843d7d0e3e384a1ce2e1f2fbfe75a8477a0ccedfca8e710ab3c9d77ae1",
     "src/lib/publication-data.ts": "9445f2aefd0c6e555134baa21d54515c7fd3e446679e696663de6cddabc53e55",
     "src/lib/publication-feed-server.ts": "f84c58d5622aa77124805623abe302100f3d6da30113349946253c31365d9dd7",
-    "src/components/publication-source-provider.tsx": "7177a3d8614ef8b9564aade9ebb428aefd79d3c960b24f561427de4f3c8085f1",
+    "src/components/publication-source-provider.tsx": "ec6ab7ecbd116f5eb9ecca3cd1440f6c719f44b9a8d24cba8549bafd9d7ade0e",
     "src/app/api/publications/route.ts": "2b8b4308420204cdd591fa41d3552de2d758e3433f97a4e437be354c58e5573e",
     "package.json": "1e60b4d53c90b107e9d43c517b1565f49cbb3cb6d0f2ffb7550e1d858c54c2bb",
     "package-lock.json": "ace29d5542dae10b2665dc21aba6a7f4b32318d94ba21c90ace025d6427bc3a9",
